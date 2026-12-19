@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>GOAT FUNDED | Christmas Campaign 2026</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#050505;
+ --panel:#101010;
+ --panel2:#181818;
+ --white:#fff;
+ --muted:#999;
+ --line:#2b2b2b;
+ --gold:#f2bd50;
+ --gold2:#ffda83;
+ --green:#a9df70;
+ --red:#ff6868;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:'DM Sans',sans-serif;
+ overflow-x:hidden;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
+
+.announcement{
+ background:linear-gradient(90deg,#9c6923,#f4d58b,#9c6923);
+ color:#080808;
+ text-align:center;
+ padding:11px;
+ font-size:11px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+#christmasCountdown{margin-left:8px}
+
+header{
+ position:sticky;
+ top:0;
+ z-index:30;
+ background:#050505ed;
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--line);
+}
+.nav{
+ height:75px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+}
+.logo{
+ font-size:20px;
+ font-weight:900;
+ letter-spacing:1px;
+ white-space:nowrap;
+}
+.logo span{color:var(--gold)}
+.navlinks{
+ display:flex;
+ gap:25px;
+ color:#ccc;
+ font-size:12px;
+ font-weight:700;
+}
+.navlinks a:hover{color:var(--gold)}
+.btn{
+ border:0;
+ background:var(--gold);
+ color:#080808;
+ border-radius:5px;
+ padding:14px 21px;
+ font-size:12px;
+ font-weight:900;
+ transition:.2s;
+}
+.btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{
+ background:transparent;
+ color:white;
+ border:1px solid #555;
+ border-radius:5px;
+ padding:13px 20px;
+ font-size:12px;
+ font-weight:800;
+}
+.mobile-menu{display:none}
+
+/* HERO */
+.hero{
+ min-height:580px;
+ display:flex;
+ align-items:center;
+ text-align:center;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 0%,#302519 0%,#101010 40%,#050505 75%);
+}
+.hero:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ opacity:.12;
+ background-image:
+ linear-gradient(#ffffff10 1px,transparent 1px),
+ linear-gradient(90deg,#ffffff10 1px,transparent 1px);
+ background-size:60px 60px;
+}
+.hero-content{
+ position:relative;
+ z-index:2;
+ padding:85px 0;
+}
+.eyebrow{
+ color:var(--gold);
+ font-size:11px;
+ font-weight:900;
+ letter-spacing:4px;
+ margin-bottom:23px;
+}
+.hero h1{
+ font-size:clamp(45px,9vw,100px);
+ line-height:.96;
+ letter-spacing:-5px;
+ font-weight:900;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{
+ color:#aaa;
+ max-width:590px;
+ margin:25px auto 30px;
+ font-size:15px;
+ line-height:1.8;
+}
+.hero-actions{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.hero-note{color:#777;font-size:10px;margin-top:20px}
+
+/* STATS */
+.stats{
+ padding:27px 0;
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+}
+.stats-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ text-align:center;
+}
+.stat{border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{display:block;font-size:27px;font-weight:900}
+.stat span{color:#888;font-size:11px}
+
+/* COMMON */
+section{padding:80px 0}
+.section-head{text-align:center;margin-bottom:40px}
+.section-head small{
+ color:var(--gold);
+ font-size:11px;
+ font-weight:900;
+ letter-spacing:3px;
+}
+.section-head h2{
+ font-size:clamp(30px,5vw,46px);
+ margin:12px 0;
+ font-weight:900;
+ letter-spacing:-1.5px;
+}
+.section-head p{font-size:13px;color:var(--muted)}
+
+/* ACCOUNT */
+.account-box{
+ max-width:950px;
+ margin:auto;
+ border:1px solid #333;
+ border-radius:10px;
+ background:#0d0d0d;
+ overflow:hidden;
+}
+.account-tabs{display:flex;border-bottom:1px solid #333}
+.account-tabs button{
+ flex:1;
+ padding:18px 8px;
+ background:#121212;
+ color:#999;
+ border:0;
+ font-size:11px;
+ font-weight:900;
+}
+.account-tabs button.active{
+ color:var(--gold);
+ background:#211a0f;
+ border-bottom:2px solid var(--gold);
+}
+.account-content{padding:30px}
+.account-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+}
+.account-header h3{font-size:25px}
+.badge{
+ background:#2b2111;
+ color:var(--gold);
+ border:1px solid #5b4725;
+ padding:7px 11px;
+ border-radius:3px;
+ font-size:10px;
+ font-weight:900;
+}
+.price-card{
+ margin:24px 0;
+ padding:23px;
+ background:#181818;
+ border:1px solid #333;
+ border-radius:7px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:20px;
+}
+.price-card small{display:block;color:#888;font-size:11px}
+.price-card strong{display:block;font-size:43px;font-weight:900}
+.account-specs{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:11px;
+ margin:23px 0;
+}
+.spec{
+ padding:16px;
+ background:#181818;
+ border:1px solid #303030;
+ border-radius:6px;
+}
+.spec small{display:block;color:#888;font-size:10px}
+.spec strong{display:block;margin-top:7px;font-size:18px}
+.account-bottom{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+ border-top:1px solid #333;
+ padding-top:20px;
+}
+.account-bottom p{color:#888;font-size:11px}
+
+/* FEATURES */
+.feature-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+.feature{
+ background:linear-gradient(145deg,#191919,#0c0c0c);
+ border:1px solid #303030;
+ border-radius:8px;
+ padding:25px;
+}
+.feature-icon{font-size:25px;margin-bottom:16px}
+.feature h3{font-size:16px;margin-bottom:8px}
+.feature p{color:#999;font-size:12px;line-height:1.8}
+
+/* RULES */
+.table-wrap{overflow-x:auto;border:1px solid #303030;border-radius:7px}
+table{width:100%;border-collapse:collapse;background:#101010}
+th,td{
+ text-align:left;
+ padding:16px;
+ border-bottom:1px solid #292929;
+ font-size:12px;
+ white-space:nowrap;
+}
+th{color:var(--gold);background:#1a1a1a}
+td:last-child{font-weight:800;color:#eee}
+.reference{
+ margin-top:18px;
+ padding:17px;
+ background:#1c170d;
+ border:1px solid #5c4827;
+ color:#dec68f;
+ border-radius:6px;
+ font-size:11px;
+ line-height:1.8;
+}
+
+/* PROCESS */
+.process-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:16px;
+}
+.process{
+ background:#111;
+ border:1px solid #303030;
+ border-radius:8px;
+ padding:26px;
+}
+.process-number{font-size:34px;color:var(--gold);font-weight:900}
+.process h3{margin:14px 0 8px}
+.process p{font-size:12px;color:#999;line-height:1.8}
+
+/* DASHBOARD */
+.dashboard{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:30px;
+ align-items:center;
+ padding:35px;
+ border:1px solid #594522;
+ border-radius:10px;
+ background:linear-gradient(120deg,#21190d,#090909 75%);
+}
+.dashboard h2{font-size:clamp(28px,5vw,43px);line-height:1.1}
+.dashboard p{color:#aaa;font-size:13px;line-height:1.8;margin:18px 0}
+.mock{
+ background:#080808;
+ border:1px solid #333;
+ border-radius:8px;
+ padding:20px;
+}
+.mock-top{display:flex;justify-content:space-between;color:#888;font-size:10px}
+.mock-balance{font-size:36px;font-weight:900;color:var(--gold);margin:12px 0}
+.mock-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mock-card{background:#171717;border:1px solid #303030;padding:13px;border-radius:5px}
+.mock-card small{font-size:10px;color:#888}
+.mock-card strong{display:block;margin-top:6px}
+
+/* CHRISTMAS */
+.christmas{
+ background:radial-gradient(ellipse at center,#302116,#080808 70%);
+ border-top:1px solid #47351d;
+ border-bottom:1px solid #47351d;
+ text-align:center;
+ padding:75px 20px;
+}
+.christmas h2{
+ font-size:clamp(32px,6vw,60px);
+ font-weight:900;
+}
+.christmas h2 span{color:var(--gold)}
+.christmas p{
+ color:#aaa;
+ max-width:550px;
+ margin:15px auto 25px;
+ font-size:13px;
+ line-height:1.8;
+}
+
+/* FAQ */
+.faq{max-width:850px;margin:auto}
+details{padding:20px 5px;border-bottom:1px solid #303030}
+summary{font-size:13px;font-weight:800;cursor:pointer}
+details p{color:#999;font-size:12px;line-height:1.8;margin-top:12px}
+
+/* FOOTER */
+footer{padding:45px 0 25px;border-top:1px solid #303030}
+.footer-grid{
+ display:grid;
+ grid-template-columns:2fr 1fr 1fr;
+ gap:30px;
+}
+.footer-grid h4{font-size:12px;margin-bottom:15px}
+.footer-grid p,.footer-grid a{
+ display:block;
+ color:#888;
+ font-size:12px;
+ line-height:1.8;
+ margin-bottom:9px;
+}
+.footer-bottom{
+ border-top:1px solid #292929;
+ margin-top:30px;
+ padding-top:20px;
+ color:#777;
+ font-size:10px;
+}
+.disclaimer{max-width:950px;line-height:1.8;margin-top:15px}
+
+/* CHECKOUT */
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:100;
+ background:#000e;
+ overflow-y:auto;
+ padding:20px 12px;
+}
+.modal.show{display:block}
+.checkout{
+ max-width:750px;
+ margin:20px auto;
+ background:#101010;
+ border:1px solid #393939;
+ border-radius:10px;
+ overflow:hidden;
+}
+.checkout-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:20px 24px;
+ border-bottom:1px solid #303030;
+}
+.close{background:none;border:0;color:white;font-size:28px}
+.progress{display:flex;gap:5px;padding:15px 24px}
+.progress span{flex:1;height:4px;background:#333;border-radius:10px}
+.progress span.active{background:var(--gold)}
+.checkout-content{padding:25px}
+.checkout-content h2{font-size:24px}
+.subtitle{color:#999;font-size:12px;margin:7px 0 23px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:15px}
+.field label{
+ display:block;
+ color:#ccc;
+ font-size:11px;
+ font-weight:800;
+ margin-bottom:7px;
+}
+.field input,.field select{
+ width:100%;
+ padding:13px;
+ color:white;
+ background:#191919;
+ border:1px solid #393939;
+ border-radius:5px;
+ outline:none;
+}
+.field input:focus,.field select:focus{border-color:var(--gold)}
+.full{grid-column:1/-1}
+.checkline{display:flex;gap:10px;color:#aaa;font-size:11px;margin:15px 0}
+.checkline input{accent-color:var(--gold);margin-top:3px}
+.checkout-actions{display:flex;gap:10px;margin-top:25px}
+.checkout-actions button{flex:1}
+.summary{
+ background:#191919;
+ border:1px solid #333;
+ border-radius:6px;
+ padding:17px;
+ margin:18px 0;
+}
+.summary-row{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ padding:9px 0;
+ border-bottom:1px solid #303030;
+ font-size:12px;
+}
+.summary-row:last-child{border:0}
+.payment-box{
+ background:#181818;
+ border:1px solid #393939;
+ border-radius:7px;
+ padding:18px;
+ margin:15px 0;
+}
+.wallet{
+ color:var(--gold);
+ font-size:12px;
+ font-weight:800;
+ overflow-wrap:anywhere;
+ margin:13px 0;
+}
+.notice-box{
+ padding:14px;
+ border:1px solid #5b4827;
+ background:#1d180f;
+ color:#ddc38c;
+ border-radius:5px;
+ font-size:11px;
+ line-height:1.8;
+ margin:15px 0;
+}
+.timer{
+ text-align:center;
+ padding:14px;
+ border:1px solid #66522d;
+ background:#21190e;
+ color:var(--gold);
+ border-radius:5px;
+ margin:15px 0;
+ font-weight:900;
+}
+.error{color:var(--red);font-size:11px;margin-top:10px}
+.success{color:var(--green);font-size:13px}
+.hidden{display:none!important}
+
+@media(max-width:800px){
+ .navlinks{display:none}
+ .account-specs{grid-template-columns:1fr 1fr}
+ .feature-grid{grid-template-columns:1fr 1fr}
+ .dashboard{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+ .nav{height:65px}
+ .stats-grid{grid-template-columns:1fr 1fr;gap:20px}
+ .stat:nth-child(2){border:0}
+ .hero h1{letter-spacing:-2px}
+ .hero{min-height:490px}
+ .feature-grid,.process-grid{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .checkout-content{padding:19px}
+ .account-content{padding:18px}
+ .price-card strong{font-size:35px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+ 🎄 CHRISTMAS CAMPAIGN 2026
+ <span id="christmasCountdown"></span>
+</div>
+
+<header>
+ <div class="container nav">
+  <a href="#" class="logo">GFT<span>.</span> GOAT FUNDED</a>
+
+  <nav class="navlinks">
+   <a href="#accounts">Accounts</a>
+   <a href="#features">Features</a>
+   <a href="#rules">Trading Rules</a>
+   <a href="#dashboard">Dashboard</a>
+   <a href="#faq">FAQ</a>
+  </nav>
+
+  <button class="btn" onclick="openCheckout()">GET STARTED →</button>
+ </div>
+</header>
+
+<main>
+
+<section class="hero">
+ <div class="container hero-content">
+  <div class="eyebrow">🎄 CHRISTMAS TRADING CAMPAIGN 2026</div>
+  <h1>TRADE LIKE THE <span>GREATEST.</span></h1>
+  <p>
+   Discover a trading account model built around transparent
+   conditions, clear trading rules and disciplined risk management.
+  </p>
+  <div class="hero-actions">
+   <button class="btn" onclick="openCheckout()">EXPLORE ACCOUNT →</button>
+   <a class="btn-outline" href="#rules">VIEW TRADING RULES</a>
+  </div>
+  <div class="hero-note">INDEPENDENT WEBSITE • GFT RULES SHOWN FOR COMPARISON</div>
+ </div>
+</section>
+
+<div class="stats">
+ <div class="container stats-grid">
+  <div class="stat"><strong>$1,000</strong><span>Reference Account</span></div>
+  <div class="stat"><strong>80%</strong><span>Reference Profit Split</span></div>
+  <div class="stat"><strong>Daily</strong><span>Reference Reward Cycle</span></div>
+  <div class="stat"><strong>2026</strong><span>Christmas Campaign</span></div>
+ </div>
+</div>
+
+<section id="accounts">
+ <div class="container">
+  <div class="section-head">
+   <small>ACCOUNT SELECTION</small>
+   <h2>Choose Your Account</h2>
+   <p>Explore the $1,000 reference account model.</p>
+  </div>
+
+  <div class="account-box">
+   <div class="account-tabs">
+    <button class="active">INSTANT FUNDING</button>
+ 
+   </div>
+
+   <div class="account-content">
+    <div class="account-header">
+     <h3>Instant Funding Model</h3>
+     <span class="badge">CHRISTMAS CAMPAIGN</span>
+    </div>
+
+    <div class="price-card">
+     <div>
+      <small>REFERENCE ACCOUNT SIZE</small>
+      <strong>$1,000</strong>
+     </div>
+     <div>
+      <small>REFERENCE PRICE</small>
+      <strong>$1.00</strong>
+     </div>
+    </div>
+
+    <div class="account-specs">
+     <div class="spec"><small>Daily Drawdown</small><strong>3%</strong></div>
+     <div class="spec"><small>Maximum Loss</small><strong>6%</strong></div>
+     <div class="spec"><small>Profit Split</small><strong>80%</strong></div>
+     <div class="spec"><small>Reward Cycle</small><strong>Daily</strong></div>
+    </div>
+
+    <div class="account-bottom">
+     <p>Reference specifications only. Not an official GFT account.</p>
+     <button class="btn" onclick="openCheckout()">CONTINUE →</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="features">
+ <div class="container">
+  <div class="section-head">
+   <small>OUR APPROACH</small>
+   <h2>Built Around Clarity</h2>
+   <p>Understand the conditions before making a trading decision.</p>
+  </div>
+
+  <div class="feature-grid">
+   <div class="feature">
+    <div class="feature-icon">📊</div>
+    <h3>Transparent Rules</h3>
+    <p>Review account limits, drawdown and consistency requirements.</p>
+   </div>
+   <div class="feature">
+    <div class="feature-icon">🛡️</div>
+    <h3>Risk Management</h3>
+    <p>Understand why protecting trading capital matters.</p>
+   </div>
+   <div class="feature">
+    <div class="feature-icon">⚡</div>
+    <h3>Instant Model</h3>
+    <p>Explore the structure of an immediate-funded account model.</p>
+   </div>
+   <div class="feature">
+    <div class="feature-icon">📅</div>
+    <h3>Reward Conditions</h3>
+    <p>Review reward cycles and withdrawal requirements.</p>
+   </div>
+   <div class="feature">
+    <div class="feature-icon">🌍</div>
+    <h3>Registration</h3>
+    <p>A structured customer registration experience.</p>
+   </div>
+   <div class="feature">
+    <div class="feature-icon">📱</div>
+    <h3>Mobile Friendly</h3>
+    <p>Designed for phones, tablets and desktop devices.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="rules">
+ <div class="container">
+  <div class="section-head">
+   <small>ACCOUNT CONDITIONS</small>
+   <h2>Trading Rules</h2>
+   <p>GOAT $1 reference specifications.</p>
+  </div>
+
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>CONDITION</th><th>REFERENCE RULE</th></tr></thead>
+    <tbody>
+     <tr><td>Account Type</td><td>Immediate Funded</td></tr>
+     <tr><td>Account Size</td><td>$1,000</td></tr>
+     <tr><td>Reference Price</td><td>$1</td></tr>
+     <tr><td>Daily Drawdown</td><td>3%</td></tr>
+     <tr><td>Maximum Overall Loss</td><td>6% Trailing</td></tr>
+     <tr><td>Floating Loss Limit</td><td>2%</td></tr>
+    
+     <tr><td>Consistency Rule</td><td>No</td></tr>
+     <tr><td>Profit Split</td><td>80%</td></tr>
+     <tr><td>Reward Cycle</td><td>Daily</td></tr>
+     <tr><td>Account Expiry</td><td>28 Days after activation</td></tr>
+     <tr><td>Minimum Withdrawal</td><td>No</td></tr>
+     <tr><td>Lifetime Withdrawal Limit</td><td>$100</td></tr>
+     <tr><td>Purchase Limit</td><td>One account per user</td></tr>
+    </tbody>
+   </table>
+  </div>
+
+  <div class="reference">
+   These are GFT GOAT $1 reference specifications, not GREATEST CAPITAL
+   trading-program rules. Check the official GFT documentation for
+   current conditions before relying on these figures.
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-head">
+   <small>THE PROCESS</small>
+   <h2>How It Works</h2>
+  </div>
+
+  <div class="process-grid">
+   <div class="process">
+    <div class="process-number">01</div>
+    <h3>Explore</h3>
+    <p>Review the account model and its trading conditions.</p>
+   </div>
+   <div class="process">
+    <div class="process-number">02</div>
+    <h3>Register</h3>
+    <p>Complete the customer information form.</p>
+   </div>
+   <div class="process">
+    <div class="process-number">03</div>
+    <h3>Review</h3>
+    <p>Review the order and understand the independent payment process.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="dashboard">
+ <div class="container">
+  <div class="dashboard">
+   <div>
+    <div class="eyebrow">TRADER TECHNOLOGY</div>
+    <h2>Your Trading Journey.<br>One Dashboard.</h2>
+    <p>
+     A dashboard concept for reviewing account information,
+     performance and trading activity. The current display
+     is a design preview, not a live trading account.
+    </p>
+    <span class="badge">DESIGN PREVIEW</span>
+   </div>
+
+   <div class="mock">
+    <div class="mock-top"><span>TRADER OVERVIEW</span><span>DEMO</span></div>
+    <small style="color:#888">ACCOUNT BALANCE</small>
+    <div class="mock-balance">$1,000.00</div>
+    <div class="mock-grid">
+     <div class="mock-card"><small>NET PROFIT</small><strong>$0.00</strong></div>
+     <div class="mock-card"><small>WIN RATE</small><strong>--</strong></div>
+     <div class="mock-card"><small>TRADING DAYS</small><strong>0</strong></div>
+     <div class="mock-card"><small>STATUS</small><strong>PREVIEW</strong></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="christmas">
+ <div class="eyebrow">🎄 SEASON'S GREETINGS</div>
+ <h2>CHRISTMAS <span>CAMPAIGN 2026</span></h2>
+ <p>
+  Celebrate the holiday season with GOAT FUNDED
+  Christmas-themed website experience.
+ </p>
+ <button class="btn" onclick="openCheckout()">EXPLORE THE ACCOUNT →</button>
+</div>
+
+<section id="faq">
+ <div class="container">
+  <div class="section-head">
+   <small>HELP CENTER</small>
+   <h2>Frequently Asked Questions</h2>
+  </div>
+
+  <div class="faq">
+   <details>
+    <summary>Is this the official GFT website?</summary>
+    <p>yes. GFT is an Christmas campign website  with Goat Funded Trader.</p>
+   </details>
+   <details>
+    <summary>Are the displayed rules official GFT rules?</summary>
+    <p>They are reference specifications for the GOAT $1 offer. Check the official GFT help center for current rules.</p>
+   </details>
+   <details>
+    <summary>Does payment activate an official GFT account?</summary>
+    <p>yes. Payment to the gft website operator  purchase or activate an official GFT account.</p>
+   </details>
+   <details>
+    <summary>Does this checkout verify Litecoin payments?</summary>
+    <p>No. Payment verification and order submission require a separate secure backend integration.</p>
+   </details>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <div class="logo">GFT<span>.</span> GOAT FUNDED</div>
+    <p style="margin-top:14px">Independent trading website concept.</p>
+   </div>
+   <div>
+    <h4>EXPLORE</h4>
+    <a href="#accounts">Accounts</a>
+    <a href="#features">Features</a>
+    <a href="#rules">Trading Rules</a>
+   </div>
+   <div>
+    <h4>INFORMATION</h4>
+    <a href="#faq">FAQ</a>
+    <a href="#faq">Terms</a>
+    <a href="#faq">Privacy</a>
+   </div>
+  </div>
+
+  <div class="footer-bottom">
+   © 2026 GFT. All rights reserved.
+  
+  </div>
+ </div>
+</footer>
+
+<!-- CHECKOUT -->
+<div class="modal" id="modal">
+ <div class="checkout">
+
+  <div class="checkout-header">
+   <div>
+    <div class="logo">GFT<span>.</span> GOAT FUNDED</div>
+    <small style="color:#888">CHRISTMAS CUSTOMER CHECKOUT</small>
+   </div>
+   <button class="close" onclick="closeCheckout()">×</button>
+  </div>
+
+  <div class="progress">
+   <span id="p1" class="active"></span>
+   <span id="p2"></span>
+   <span id="p3"></span>
+   <span id="p4"></span>
+  </div>
+
+  <div class="checkout-content">
+
+   <!-- STEP 1 -->
+   <div id="step1">
+    <h2>Personal Information</h2>
+    <p class="subtitle">Enter your customer details.</p>
+
+    <div class="form-grid">
+     <div class="field">
+      <label>First Name *</label>
+      <input id="first" placeholder="First name">
+     </div>
+     <div class="field">
+      <label>Last Name *</label>
+      <input id="last" placeholder="Last name">
+     </div>
+     <div class="field">
+      <label>Email Address *</label>
+      <input id="email" type="email" placeholder="name@example.com">
+     </div>
+     <div class="field">
+      <label>Phone Number *</label>
+      <input id="phone" type="tel" placeholder="+251...">
+     </div>
+     <div class="field">
+      <label>Country *</label>
+      <input id="country" placeholder="Country">
+     </div>
+     <div class="field">
+      <label>City *</label>
+      <input id="city" placeholder="City">
+     </div>
+    </div>
+
+    <div class="error" id="err1"></div>
+    <div class="checkout-actions">
+     <button class="btn" onclick="next(1)">CONTINUE →</button>
+    </div>
+   </div>
+
+   <!-- STEP 2 -->
+   <div id="step2" class="hidden">
+    <h2>Trading Profile</h2>
+    <p class="subtitle">Tell us about your trading experience.</p>
+
+    <div class="field">
+     <label>Trading Experience *</label>
+     <select id="experience">
+      <option value="">Select experience</option>
+      <option>Less than 6 months</option>
+      <option>6 months - 1 year</option>
+      <option>1 - 2 years</option>
+      <option>2 - 5 years</option>
+      <option>More than 5 years</option>
+     </select>
+    </div>
+
+    <div class="field">
+     <label>Previous Prop Firm Experience *</label>
+     <select id="previous">
+      <option value="">Select answer</option>
+      <option>Yes</option>
+      <option>No</option>
+     </select>
+    </div>
+
+    <div class="field">
+     <label>Trading Platform *</label>
+     <select id="platform">
+      <option value="">Select platform</option>
+      <option>MetaTrader 4</option>
+      <option>MetaTrader 5</option>
+      <option>cTrader</option>
+      <option>TradingView</option>
+      <option>Other</option>
+     </select>
+    </div>
+
+    <div class="field">
+     <label>Do you understand drawdown rules? *</label>
+     <select id="understand">
+      <option value="">Select answer</option>
+      <option>Yes</option>
+      <option>No</option>
+     </select>
+    </div>
+
+    <div class="error" id="err2"></div>
+    <div class="checkout-actions">
+     <button class="btn-outline" onclick="show(1)">← BACK</button>
+     <button class="btn" onclick="next(2)">CONTINUE →</button>
+    </div>
+   </div>
+
+   <!-- STEP 3 -->
+   <div id="step3" class="hidden">
+    <h2>Review Your Order</h2>
+    <p class="subtitle">Check your selection and the independent website terms.</p>
+
+    <div class="summary">
+     <div class="summary-row"><span>Campaign</span><strong>Christmas 2026</strong></div>
+     <div class="summary-row"><span>Reference model</span><strong>GOAT $1</strong></div>
+     <div class="summary-row"><span>Account size</span><strong>$1,000</strong></div>
+     <div class="summary-row"><span>Reference price</span><strong>$1.00</strong></div>
+     <div class="summary-row"><span>Payment method</span><strong>Litecoin</strong></div>
+    </div>
+
+    <div class="notice-box">
+     GFT CHRISTMAS campaign $1k instant account in 1$.
+    </div>
+
+    <label class="checkline">
+     <input type="checkbox" id="agreeRules">
+     <span>I have reviewed the reference trading rules.</span>
+    </label>
+
+    <label class="checkline">
+     <input type="checkbox" id="agreeTerms">
+     <span>GFT website terms and privacy notice.</span>
+    </label>
+
+    <div class="error" id="err3"></div>
+    <div class="checkout-actions">
+     <button class="btn-outline" onclick="show(2)">← BACK</button>
+     <button class="btn" onclick="next(3)">CONTINUE →</button>
+    </div>
+   </div>
+
+   <!-- STEP 4 -->
+   <div id="step4" class="hidden">
+    <h2>Litecoin Payment Information</h2>
+    <p class="subtitle">Christmas campaign payment information.</p>
+
+    <div class="timer">
+     SESSION TIMER: <span id="timer">15:00</span>
+    </div>
+
+    <div class="payment-box">
+     <h3>Litecoin (LTC)</h3>
+     <p style="font-size:11px;color:#999;margin-top:8px">
+      Independent website operator's wallet address:
+     </p>
+
+     <div class="wallet" id="wallet">
+      LLyoMCFn6E2eqSq4bpmHFhTBsrs3c7NRXF
+     </div>
+
+     <button class="btn" onclick="copyLTC()">COPY LTC ADDRESS</button>
+     <p id="copyStatus" style="color:var(--green);font-size:11px;margin-top:10px"></p>
+    </div>
+
+    <div class="notice-box">
+     IMPORTANT: make sure you're using LTC address to pay.
+    </div>
+
+    <div class="field">
+     <label>Transaction ID / TXID </label>
+     <input id="txid" placeholder="Enter transaction reference">
+    </div>
+
+    <div class="notice-box">
+     you will get a emailthe  detail login.
+    </div>
+
+    <div class="error" id="err4"></div>
+
+    <div class="checkout-actions">
+     <button class="btn-outline" onclick="show(3)">← BACK</button>
+     <button class="btn" onclick="finish()">FINISH DEMO</button>
+    </div>
+   </div>
+
+   <!-- FINISH -->
+   <div id="step5" class="hidden" style="text-align:center;padding:30px 5px">
+    <div style="font-size:50px;color:var(--gold)">✓</div>
+    <h2>Demonstration Complete</h2>
+    <p class="subtitle">Your Christmas checkout demonstration is complete.</p>
+    <p class="success">No real order or payment was submitted.</p>
+    <div class="notice-box">
+     Customer information was not transmitted or stored.
+     No payment was verified and no trading account was activated.
+    </div>
+    <button class="btn" onclick="closeCheckout()">CLOSE</button>
+   </div>
+
+  </div>
+ </div>
+</div>
+
+<script>
+let seconds=900;
+let timerInterval=null;
+
+function openCheckout(){
+ document.getElementById('modal').classList.add('show');
+ show(1);
+}
+
+function closeCheckout(){
+ document.getElementById('modal').classList.remove('show');
+ clearInterval(timerInterval);
+}
+
+function show(n){
+ clearInterval(timerInterval);
+
+ for(let i=1;i<=5;i++){
+  document.getElementById('step'+i).classList.add('hidden');
+ }
+
+ document.getElementById('step'+n).classList.remove('hidden');
+
+ for(let i=1;i<=4;i++){
+  document.getElementById('p'+i).classList.toggle('active',i<=n);
+ }
+
+ if(n===4)startTimer();
+}
+
+function val(id){
+ return document.getElementById(id).value.trim();
+}
+
+function next(n){
+
+ if(n===1){
+  if(!val('first')||!val('last')||!val('email')||
+     !val('phone')||!val('country')||!val('city')){
+   document.getElementById('err1').textContent=
+    'Complete all required personal information.';
+   return;
+  }
+
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))){
+   document.getElementById('err1').textContent=
+    'Enter a valid email address.';
+   return;
+  }
+
+  show(2);
+ }
+
+ if(n===2){
+  if(!val('experience')||!val('previous')||
+     !val('platform')||!val('understand')){
+   document.getElementById('err2').textContent=
+    'Complete all trading profile questions.';
+   return;
+  }
+
+  show(3);
+ }
+
+ if(n===3){
+  if(!document.getElementById('agreeRules').checked||
+     !document.getElementById('agreeTerms').checked){
+   document.getElementById('err3').textContent=
+    'Accept both confirmations to continue.';
+   return;
+  }
+
+  show(4);
+ }
+}
+
+function startTimer(){
+ seconds=900;
+ updateTimer();
+
+ timerInterval=setInterval(()=>{
+  seconds--;
+  updateTimer();
+
+  if(seconds<=0){
+   clearInterval(timerInterval);
+   document.getElementById('err4').textContent=
+    'The demonstration session has expired.';
+  }
+ },1000);
+}
+
+function updateTimer(){
+ let minutes=Math.floor(seconds/60);
+ let remaining=seconds%60;
+
+ document.getElementById('timer').textContent=
+  String(minutes).padStart(2,'0')+':'+
+  String(remaining).padStart(2,'0');
+}
+
+async function copyLTC(){
+ const address="LLyoMCFn6E2eqSq4bpmHFhTBsrs3c7NRXF";
+
+ try{
+  await navigator.clipboard.writeText(address);
+  document.getElementById('copyStatus').textContent=
+   "Litecoin address copied!";
+ }catch(e){
+  document.getElementById('copyStatus').textContent=
+   "Please copy the wallet address manually.";
+ }
+}
+
+function finish(){
+ if(seconds<=0){
+  document.getElementById('err4').textContent=
+   "The demonstration session has expired.";
+  return;
+ }
+
+ clearInterval(timerInterval);
+ show(5);
+}
+
+function updateChristmasCountdown(){
+ const christmas=new Date("2026-12-25T00:00:00+03:00");
+ const now=new Date();
+ const remaining=christmas-now;
+ const element=document.getElementById("christmasCountdown");
+
+ if(remaining<=0){
+  element.textContent=" | MERRY CHRISTMAS!";
+  return;
+ }
+
+ const days=Math.floor(remaining/86400000);
+ const hours=Math.floor((remaining%86400000)/3600000);
+
+ element.textContent=` | ${days} DAYS ${hours} HOURS TO CHRISTMAS`;
+}
+
+updateChristmasCountdown();
+setInterval(updateChristmasCountdown,60000);
+
+document.getElementById('modal').addEventListener('click',function(e){
+ if(e.target===this)closeCheckout();
+});
+</script>
+
+</body>
+</html>
